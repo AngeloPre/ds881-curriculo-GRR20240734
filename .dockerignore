@@ -1,0 +1,35 @@
+# =============================================================================
+# .dockerignore — only src/, web/, assets/eu.png, and build.sh reach the
+# builder stage. Everything else is excluded to minimise build context size
+# and prevent secrets / generated artefacts from leaking into the image.
+# =============================================================================
+
+# Version control and planning artefacts
+.git
+.gitignore
+.planning
+.claude
+
+# Node / generated / local artefacts
+node_modules
+dist
+
+# Windows NTFS alternate data streams (Zone.Identifier)
+*.Zone.Identifier
+
+# Heavy decorative assets from the original HTML CV — NOT used by the Clay
+# port (replaced by solid theme colours per CONTRACT.md)
+assets/download*.png
+
+# Original HTML-only CV files — the Clay build uses web/index.html instead
+index.html
+style.css
+
+# Docker files — don't need themselves inside the build context
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation — not needed at build time
+*.md
+LICENSE*
