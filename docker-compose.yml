@@ -1,0 +1,27 @@
+# Compose v2 — "version:" key é obsoleto e intencionalmente omitido
+services:
+  # Produção: imagem mínima (busybox:musl, ~3 MB) servindo o WASM já compilado.
+  #   docker compose up --build        -> http://localhost:8080
+  curriculo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: curriculo-clay
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # Desenvolvimento: hot-reload. Bind-mount do código + recompila ao salvar.
+  #   docker compose --profile dev up dev   -> http://localhost:8080
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    container_name: curriculo-clay-dev
+    volumes:
+      - ./:/app
+    ports:
+      - "8080:8080"
