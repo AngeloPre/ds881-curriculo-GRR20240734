@@ -30,6 +30,10 @@ WORKDIR /app
 # files and heavy assets — only source files needed by build.sh are sent.
 COPY . .
 
+# Normaliza line endings: contributors no Windows com core.autocrlf=true geram
+# CRLF no checkout, e dash (sh da Debian) explode em "set -eu" com Illegal option.
+RUN sed -i 's/\r$//' build.sh
+
 # build.sh: clang -Os --target=wasm32 -nostdlib ... → dist/index.wasm
 # also copies web/index.html, assets/eu.png (and optional web/assets/bg.webp)
 RUN sh build.sh
