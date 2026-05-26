@@ -36,5 +36,13 @@ if [ -f "$ROOT/web/assets/bg.webp" ]; then
   cp "$ROOT/web/assets/bg.webp" "$OUT/assets/bg.webp"
 fi
 
+# --- Pré-compressão gzip ---------------------------------------------------
+# busybox httpd (FEATURE_HTTPD_GZIP, habilitado na imagem oficial busybox:musl)
+# serve <file>.gz com Content-Encoding: gzip quando o cliente envia
+# Accept-Encoding: gzip; senão entrega o raw. Só comprimimos HTML+WASM:
+# PNG/WebP já são formatos comprimidos, re-comprimir só piora.
+gzip -9 -k -f "$OUT/index.html"
+gzip -9 -k -f "$OUT/index.wasm"
+
 echo "Build OK -> $OUT"
 ls -la "$OUT" "$OUT/assets"

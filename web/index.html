@@ -614,12 +614,12 @@
                     if (configMemory === elementData.previousMemoryConfig) {
                         break;
                     }
-                    if (config.horizontal.value) {
-                        element.style.overflowX = 'scroll';
-                        element.style.pointerEvents = 'auto';
-                    }
-                    if (config.vertical.value) {
-                        element.style.overflowY = 'scroll';
+                    // Modelo Clay puro: scroll gerenciado em C (Clay_UpdateScrollContainers
+                    // lê window.mouseWheelXThisFrame/Y e reposiciona os filhos). NÃO setamos
+                    // overflow=scroll nativo do browser — scrollbar overlay do Win11/macOS
+                    // some no idle e ainda mostra thumb feio. pointerEvents=auto continua
+                    // necessário pra <a>/clicks dentro do scissor responderem.
+                    if (config.horizontal.value || config.vertical.value) {
                         element.style.pointerEvents = 'auto';
                     }
                     elementData.previousMemoryConfig = configMemory;
