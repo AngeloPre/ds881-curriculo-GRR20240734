@@ -2,7 +2,7 @@
 
 Currículo profissional desenvolvido como aplicação **Clay (C) compilada para WebAssembly**, renderizada diretamente no DOM via o renderer HTML oficial do Clay. Sem Node.js, sem Emscripten — apenas `clang --target=wasm32 -nostdlib` + `wasm-ld`.
 
-**Link em produção:** [https://angelopre.github.io/ds881-curriculo-GRR20240734/](https://angelopre.github.io/ds881-curriculo-GRR20240734/) _(ativar GitHub Pages)_
+**Link em produção:** [https://angelopre.github.io/ds881-curriculo-GRR20240734/](https://angelopre.github.io/ds881-curriculo-GRR20240734/)
 
 ---
 
@@ -119,7 +119,9 @@ A branch `main` está configurada como **protegida** no GitHub com as seguintes 
 - O merge só é permitido se o pipeline de CI estiver com status verde (jobs `lint` e `build` passando).
 - Histórico linear preservado.
 
-_(anexar print da Branch Protection aqui)_
+<img width="991" height="853" alt="image" src="https://github.com/user-attachments/assets/9fe8beea-fa83-4946-9849-b2b64bec9758" />
+<img width="1055" height="883" alt="image" src="https://github.com/user-attachments/assets/81c938d8-b564-427b-8fff-b4715376c73a" />
+
 
 ### Fluxo de trabalho
 
